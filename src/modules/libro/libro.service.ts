@@ -17,7 +17,7 @@ export class LibroService {
             ? this.requireBoolean(data.disponible, "disponible")
             : true;
 
-        // Validar que no exista el mismo libro del mismo autor
+        // funcion que valida que el libro no tenga el mismo libro del mismo autor
         const duplicado = await this.libroRepository.findByTituloYAutor(titulo, autor);
         if (duplicado) {
             throw new BadRequestError(`El libro '${titulo}' de ${autor} ya está registrado`);
