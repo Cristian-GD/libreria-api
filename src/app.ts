@@ -19,17 +19,13 @@ app.use(
 );
 app.use(morgan("dev"));
 
-// 1. Servir archivos estáticos ANTES de notFound
 app.use(express.static(path.join(process.cwd(), "public")));
 
-// Health check
 app.get("/health", (_req, res) => {
     res.status(200).json({ status: "ok", uptime: process.uptime() });
 });
 
-// 2. Rutas de la API
 app.use("/api/v1", v1Routes);
 
-// 3. Manejo de rutas no encontradas y errores (siempre al final)
 app.use(notFound);
 app.use(errorHandler);
